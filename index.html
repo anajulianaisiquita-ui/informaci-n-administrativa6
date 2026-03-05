@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Publicaciones Web de mi Resguardo</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #fdf2f8, #eef2ff);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            color: #374151;
+        }
+
+        /* ENCABEZADO */
+        header {
+            background: linear-gradient(135deg, #bae6fd, #e9d5ff);
+            padding: 25px 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            border-bottom-left-radius: 30px;
+            border-bottom-right-radius: 30px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        header img {
+            width: 90px;
+        }
+
+        /* CONTADOR DISCRETO */
+        .contador {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 0.8rem;
+            color: #6b7280;
+            opacity: 0.7;
+        }
+
+        /* CONTENIDO */
+        main {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        /* CUADROS EN VERTICAL */
+        .cuadros {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        /* CUADRO */
+        .cuadro {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            min-height: 280px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .cuadro h3 {
+            color: #6b21a8;
+            text-align: center;
+        }
+
+        .cuadro p {
+            text-align: justify;
+        }
+
+        /* VIDEO RESPONSIVO */
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            left: 0;
+            top: 0;
+        }
+
+        /* BOTÓN */
+        .boton {
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .boton a {
+            background: #c4b5fd;
+            padding: 12px 25px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: #312e81;
+            font-weight: bold;
+        }
+
+        /* PIE */
+        footer {
+            margin-top: auto;
+            background-color: #ddd6fe;
+            text-align: center;
+            padding: 15px;
+            font-size: 0.9rem;
+            color: #312e81;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <img src="logo.png" alt="Logo institucional">
+        <div>
+            <h1>INSTITUCIÓN EDUCATIVA MANUEL MARIA MOSQUERA</h1>
+            <h2>Tecnología e informática</h2>
+            <h3>Información Administrativa</h3>
+            <p>Resguardo de Puracé</p>
+        </div>
+
+        <div class="contador">
+            Visitas: <span id="visitas"></span>
+        </div>
+    </header>
+
+    <main>
+
+        <div class="cuadros">
+
+            <div class="cuadro">
+                <h3>ADMINISTRACIÓN SEDE EDUCATIVA</h3>
+                <p>
+                    La administración de la sede educativa está conformada por el rector, quien dirige y toma
+                    decisiones institucionales; el coordinador, que apoya los procesos académicos y disciplinarios;
+                    el secretario, encargado de la documentación y trámites administrativos; el personal de aseo,
+                    que mantiene los espacios limpios y organizados; el encargado de mantenimiento, que vela por
+                    el buen estado de la infraestructura; y las cocineras, quienes preparan los alimentos del
+                    programa escolar. Todos trabajan en equipo para garantizar un ambiente seguro,
+                    organizado y adecuado para el aprendizaje.
+                </p>
+            </div>
+
+            <div class="cuadro">
+                <h3>📄 INFORMACION ADMINISTRATIVA</h3>
+                <iframe src="introduccion^120word.docx.docx.pdf.pdf" width="100%" height="220px"></iframe>
+            </div>
+
+            <div class="cuadro">
+                <h3>🎥 Video Educativo</h3>
+
+                <div class="video-container">
+
+                    <iframe width="560" height="315" src="https://www.youtube.com/embed/lTSoajmg0lw?si=-fkn8iv7lRy4RaEH"
+                        title="YouTube video player" frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="boton">
+            <a href="https://www.iemmmrip.edu.co" target="_blank">
+                Volver a la página principal
+            </a>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>Dinamizador: Alvaro Stid Bolaños Vasquez</p>
+        <p>Grado: 11° Año 2026</p>
+        <p>Derechos de autor: Grupo 6 Angela paola campo,
+            Ana juliana isiquita,
+            Heleen yareni pizo,
+            Mayra isabella calapsú.
+        </p>
+    </footer>
+
+    <script>
+        if (localStorage.visitas) {
+            localStorage.visitas = Number(localStorage.visitas) + 1;
+        } else {
+            localStorage.visitas = 1;
+        }
+        document.getElementById("visitas").innerText = localStorage.visitas;
+    </script>
+
+</body>
+
+</html>
